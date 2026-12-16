@@ -8,8 +8,13 @@ author: 'homura'
 tags: ["blogging", "Linux", "Ops"]
 ---
 
+## 常用命令
+
+- touch [文件名]&& mkdir [目录名] : 创建文件 && 创建目录, `-p` 递归创建
+
+
 ## Shell编程
 
 ```shell
-
+# 常用语法
 ```
