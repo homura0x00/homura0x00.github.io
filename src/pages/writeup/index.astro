@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { getCollection} from "astro:content";
+import { getCollection } from "astro:content";
 
 const allPosts = Object.values(import.meta.glob('../posts/writeup/*.md', { eager: true }));
 const pageTitle = "WriteUp"
@@ -14,7 +14,7 @@ const posts = await getCollection("writeup");
             BLOG
         </span>
         
-        <h1 class="text-lg font-medium text-foreground mb-8">WP</h1>
+        <h1 class="text-lg font-medium text-foreground mb-8">WRITEUP</h1>
         <ul class="space-y-2">
             {posts.map((post: any) => (
                 <li>

@@ -28,7 +28,7 @@ export const navLists: NavItem[] = [
     name: "Blog",
     children: [
       { name: "Post", description: "博客文章与技术笔记", href: "/blog" },
-      { name: "WriteUp", description: "CTF && Bug Bounty", href: "/wp" },
+      { name: "WriteUp", description: "CTF && Bug Bounty", href: "/writeup" },
       { name: "Game", description: "游戏开发", href: "/game" },
     ],
   },
