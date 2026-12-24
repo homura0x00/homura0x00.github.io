@@ -19,7 +19,7 @@ const posts = await getCollection("writeup");
             {posts.map((post: any) => (
                 <li>
                     <a
-                        href={`/wp/${post.id}`}
+                        href={`/writeup/${post.id}`}
                         class="block rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent/5 hover:text-foreground"
                     >
                         {post.data.title}
