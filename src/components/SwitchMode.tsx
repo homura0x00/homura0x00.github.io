@@ -9,7 +9,7 @@ export default function SwitchMode() {
     const [theme, setThemeState] = React.useState<
         "theme-light" | "dark" | "system"
     >(() => {
-        if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
+        if (typeof window !== 'undefined' && localStorage.getItem('theme')) {
             const stored = localStorage.getItem('theme')
             if (stored === 'light') return 'theme-light'
             if (stored === 'dark') return 'dark'
