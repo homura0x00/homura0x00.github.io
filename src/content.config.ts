@@ -16,6 +16,10 @@ const blog = defineCollection({
             alt: z.string()
         }).optional(),
         tags: z.array(z.string()).optional(),
+        status: z.enum(["done", "in-progress"]).default("done"),
+        updatedAt: z.date().optional(),
+        progress: z.number().int().min(0).max(100).optional(),
+        nextSteps: z.array(z.string()).default([]),
     }),
 });
 

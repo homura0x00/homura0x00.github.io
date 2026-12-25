@@ -1,8 +1,17 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import HomeLinks from '@/components/home-links';
+import InProgress from '@/components/InProgress.astro';
 import { ChevronDown } from 'lucide-react';
+import { getCollection } from 'astro:content';
 const pageTitle = "homura";
+
+const inProgress = (await getCollection('blog'))
+	.filter((post) => post.data.status === "in-progress")
+	.sort((a, b) =>
+		(b.data.updatedAt ?? b.data.pubDate).getTime() -
+		(a.data.updatedAt ?? a.data.pubDate).getTime()
+	);
 ---
 
 <BaseLayout pageTitle={pageTitle}>
@@ -45,6 +54,8 @@ const pageTitle = "homura";
 		<span class="text-xs tracking-[2px]">SCROLL</span>
 		<ChevronDown className="size-4" />
 	</div>
+	
+	<InProgress posts={inProgress} />
 
 </BaseLayout>
 
