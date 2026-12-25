@@ -12,6 +12,9 @@ const inProgress = (await getCollection('blog'))
 		(b.data.updatedAt ?? b.data.pubDate).getTime() -
 		(a.data.updatedAt ?? a.data.pubDate).getTime()
 	);
+
+const HOME_IN_PROGRESS_LIMIT = 3;
+const homeInProgress = inProgress.slice(0, HOME_IN_PROGRESS_LIMIT);
 ---
 
 <BaseLayout pageTitle={pageTitle}>
@@ -55,7 +58,11 @@ const inProgress = (await getCollection('blog'))
 		<ChevronDown className="size-4" />
 	</div>
 	
-	<InProgress posts={inProgress} />
+	<InProgress
+		posts={homeInProgress}
+		total={inProgress.length}
+		moreHref="/in-progress"
+	/>
 
 </BaseLayout>
 

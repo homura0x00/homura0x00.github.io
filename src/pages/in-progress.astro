@@ -1,0 +1,24 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import InProgress from '@/components/InProgress.astro';
+import { getCollection } from 'astro:content';
+
+const pageTitle = "未完稿";
+
+const inProgress = (await getCollection('blog'))
+	.filter((post) => post.data.status === "in-progress")
+	.sort((a, b) =>
+		(b.data.updatedAt ?? b.data.pubDate).getTime() -
+		(a.data.updatedAt ?? a.data.pubDate).getTime()
+	);
+---
+
+<BaseLayout pageTitle={pageTitle}>
+	<div class="pt-12">
+		<InProgress
+			posts={inProgress}
+			label="未完稿"
+			description="写到一半的稿子。下一次回来，从这里接着写。"
+		/>
+	</div>
+</BaseLayout>

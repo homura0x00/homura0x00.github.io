@@ -3,9 +3,20 @@ import type { CollectionEntry } from "astro:content";
 
 interface Props {
   posts: CollectionEntry<"blog">[];
+  total?: number;
+  moreHref?: string;
+  label?: string;
+  description?: string;
 }
 
-const { posts } = Astro.props;
+const {
+  posts,
+  total = posts.length,
+  moreHref,
+  label = "当前进展",
+  description,
+} = Astro.props;
+const hiddenCount = Math.max(total - posts.length, 0);
 
 function formatDate(date: Date) {
   return date.toISOString().slice(5, 10);
@@ -24,99 +35,124 @@ function formatDate(date: Date) {
       IN PROGRESS
     </h2>
     <span class="text-xs text-muted-foreground" aria-hidden="true">—</span>
-    <span class="text-xs text-muted-foreground">当前进展</span>
+    <span class="text-xs text-muted-foreground">{label}</span>
     <span class="ml-auto text-xs text-muted-foreground">
-      {posts.length} 篇待续
+      {total} 篇待续
     </span>
   </header>
+
+  {description && (
+    <p class="max-w-2xl pt-5 text-sm leading-relaxed text-muted-foreground">
+      {description}
+    </p>
+  )}
 
   {
     posts.length === 0 ? (
       <p class="py-8 text-sm text-muted-foreground">眼下没有未完稿。</p>
     ) : (
-      <ol class="divide-y divide-border">
-        {posts.map((post) => {
-          const { title, tags = [], updatedAt, progress, nextSteps } = post.data;
-          const visibleTags = tags
-            .filter((tag) => tag.toLowerCase() !== "blogging")
-            .slice(0, 3);
-          const date = updatedAt ?? post.data.pubDate;
+      <>
+        <ol class="divide-y divide-border">
+          {posts.map((post) => {
+            const { title, tags = [], updatedAt, progress, nextSteps } = post.data;
+            const visibleTags = tags
+              .filter((tag) => tag.toLowerCase() !== "blogging")
+              .slice(0, 3);
+            const date = updatedAt ?? post.data.pubDate;
 
-          return (
-            <li>
-              <a
-                href={`/blog/${encodeURIComponent(post.id)}`}
-                class="group -mx-3 block rounded-md px-3 py-5 transition-colors hover:bg-accent/5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-              >
-                <div class="flex items-start gap-3.5">
-                  <span
-                    class="mt-[7px] size-1.5 shrink-0 rounded-full bg-accent"
-                    aria-hidden="true"
-                  />
-                  <div class="min-w-0 flex-1">
-                    <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                      <h3 class="text-sm font-medium text-foreground transition-colors group-hover:text-accent">
-                        {title}
-                      </h3>
-                      <time
-                        datetime={date.toISOString()}
-                        class="ml-auto shrink-0 font-mono text-[11px] text-muted-foreground/60"
-                      >
-                        更新于 {formatDate(date)}
-                      </time>
-                    </div>
+            return (
+              <li>
+                <a
+                  href={`/blog/${encodeURIComponent(post.id)}`}
+                  class="group -mx-3 block rounded-md px-3 py-5 transition-colors hover:bg-accent/5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                >
+                  <div class="flex items-start gap-3.5">
+                    <span
+                      class="mt-[7px] size-1.5 shrink-0 rounded-full bg-accent"
+                      aria-hidden="true"
+                    />
+                    <div class="min-w-0 flex-1">
+                      <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                        <h3 class="text-sm font-medium text-foreground transition-colors group-hover:text-accent">
+                          {title}
+                        </h3>
+                        <time
+                          datetime={date.toISOString()}
+                          class="ml-auto shrink-0 font-mono text-[11px] text-muted-foreground/60"
+                        >
+                          更新于 {formatDate(date)}
+                        </time>
+                      </div>
 
-                    {nextSteps.length > 0 && (
-                      <p class="mt-2 flex gap-2.5 text-sm leading-relaxed text-muted-foreground">
-                        <span class="shrink-0 text-xs leading-6 text-accent">
-                          接着写
-                        </span>
-                        <span>{nextSteps.join(" · ")}</span>
-                      </p>
-                    )}
-
-                    <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] text-muted-foreground/70">
-                      {visibleTags.length > 0 && (
-                        <span>{visibleTags.join(" · ")}</span>
+                      {nextSteps.length > 0 && (
+                        <p class="mt-2 flex gap-2.5 text-sm leading-relaxed text-muted-foreground">
+                          <span class="shrink-0 text-xs leading-6 text-accent">
+                            接着写
+                          </span>
+                          <span>{nextSteps.join(" · ")}</span>
+                        </p>
                       )}
 
-                      <span class="ml-auto flex items-center gap-2.5">
-                        {typeof progress === "number" && (
-                          <span
-                            class="flex items-center gap-1.5"
-                            role="progressbar"
-                            aria-label={`${title} 的进度`}
-                            aria-valuemin="0"
-                            aria-valuemax="100"
-                            aria-valuenow={progress}
-                          >
-                            <span class="block h-[2px] w-12 overflow-hidden rounded-full bg-border">
-                              <span
-                                class="block h-full rounded-full bg-accent"
-                                style={`width: ${progress}%`}
-                              />
-                            </span>
-                            <span class="font-mono">{progress}%</span>
-                          </span>
+                      <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] text-muted-foreground/70">
+                        {visibleTags.length > 0 && (
+                          <span>{visibleTags.join(" · ")}</span>
                         )}
-                        <span class="whitespace-nowrap text-muted-foreground transition-colors group-hover:text-foreground">
-                          继续
-                          <span
-                            class="ml-0.5 inline-block transition-transform group-hover:translate-x-0.5"
-                            aria-hidden="true"
-                          >
-                            →
+
+                        <span class="ml-auto flex items-center gap-2.5">
+                          {typeof progress === "number" && (
+                            <span
+                              class="flex items-center gap-1.5"
+                              role="progressbar"
+                              aria-label={`${title} 的进度`}
+                              aria-valuemin="0"
+                              aria-valuemax="100"
+                              aria-valuenow={progress}
+                            >
+                              <span class="block h-[2px] w-12 overflow-hidden rounded-full bg-border">
+                                <span
+                                  class="block h-full rounded-full bg-accent"
+                                  style={`width: ${progress}%`}
+                                />
+                              </span>
+                              <span class="font-mono">{progress}%</span>
+                            </span>
+                          )}
+                          <span class="whitespace-nowrap text-muted-foreground transition-colors group-hover:text-foreground">
+                            继续
+                            <span
+                              class="ml-0.5 inline-block transition-transform group-hover:translate-x-0.5"
+                              aria-hidden="true"
+                            >
+                              →
+                            </span>
                           </span>
                         </span>
-                      </span>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </a>
-            </li>
-          );
-        })}
-      </ol>
+                </a>
+              </li>
+            );
+          })}
+        </ol>
+
+        {hiddenCount > 0 && moreHref && (
+          <div class="flex justify-end border-t border-border pt-4">
+            <a
+              href={moreHref}
+              class="group text-xs text-muted-foreground transition-colors hover:text-foreground"
+            >
+              还有 {hiddenCount} 篇待续
+              <span
+                class="ml-0.5 inline-block transition-transform group-hover:translate-x-0.5"
+                aria-hidden="true"
+              >
+                →
+              </span>
+            </a>
+          </div>
+        )}
+      </>
     )
   }
 </section>
