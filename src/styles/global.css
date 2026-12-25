@@ -151,3 +151,9 @@
       radial-gradient(ellipse 100% 35% at 50% 100%, color-mix(in oklch, var(--accent) 3%, transparent) 0%, transparent 70%);
   }
 }
+
+/* @tailwindcss/typography 默认用伪元素在行内 code 前后加反引号，这里去掉 */
+.prose code::before,
+.prose code::after {
+  content: none;
+}
