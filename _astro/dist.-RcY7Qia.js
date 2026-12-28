@@ -1,0 +1,1 @@
+import{r as e,t}from"./react.Dtrmq4Cc.js";var n=e(t(),1);function r(e){let t=n.useRef(e);return n.useEffect(()=>{t.current=e}),n.useMemo(()=>(...e)=>t.current?.(...e),[])}var i=globalThis?.document?n.useLayoutEffect:()=>{};export{r as n,i as t};
