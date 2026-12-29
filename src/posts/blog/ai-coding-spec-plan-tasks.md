@@ -6,6 +6,11 @@ pubDate: 2026-06-24
 description: 'AI辅助下全栈开发的 spec-plan-task 流程设计'
 author: 'homura'
 tags: ["blogging", "claude code", "vibe coding", "soft engineer"]
+status: "in-progress"
+updatedAt: 2026-12-29
+progress: 60
+nextSteps:
+  - plan && task 补全
 ---
 
 传统的软件开发中，需要开发

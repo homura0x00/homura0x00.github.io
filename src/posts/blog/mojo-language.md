@@ -6,6 +6,11 @@ pubDate: 2026-10-10
 description: '以Python的方式渐入mojo'
 author: 'homura'
 tags: ["language", "mojo"]
+status: "in-progress"
+updatedAt: 2026-12-29
+progress: 50
+nextSteps:
+  - 写明mojo在python中的辅助定位
 ---
 
 ## 与Python的细微区别

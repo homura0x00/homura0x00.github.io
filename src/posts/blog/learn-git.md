@@ -1,15 +1,20 @@
 ---
 layout: ../layouts/MarkdownPostLayout.astro
-title: 'Git學習'
+title: 'Git学习'
 pubDate: 2022-03-01
-description: '日常開發中Git的應用'
+description: '使用Git对项目源码的管理'
 author: 'homura'
-tags: ["blogging", "Git", "Version-Control"]
+tags: ["blogging", "Git", "Version-Control", "DevOps"]
+status: "in-progress"
+updatedAt: 2026-12-29
+progress: 60
+nextSteps:
+  - 补全常用命令和完善仓库分支管理流程
 ---
 
-## 常用命令
+#### 常用命令
 
-```shell
+```bash
 # 添加當前目錄下所有文件（不包含.gitignore 文件里的排除目錄/文件）
 git add .
 
@@ -36,7 +41,7 @@ git rm --cached [文件路径]
 
 ```
 
-## 消息類別
+#### 消息類別
 
 - **feat：** feature，引入的新功能。(e.g. "feat: 添加web白名單過濾機制")
 - **chore：** 构建过程、辅助工具或依赖库的变动（杂务）。（e.g. "chore: 初始化项目脚手架" 或 "chore: 升级 serde 依赖包"） 
@@ -46,8 +51,30 @@ git rm --cached [文件路径]
 - **test：** 增加测试代码或重构测试。
 
 
-## 恢復 & 回退
+#### 恢復 & 回退
 - **git checkout：** 切换分支或恢复文件到指定提交。
 - **git reset：** 重置当前分支到指定提交（软重置、混合重置、硬重置）。
 - **git revert：** 创建一个新的提交以撤销指定提交，不改变提交历史。
 - **git reflog：** 查看历史操作记录，找回丢失的提交。
+
+## 常见问题
+
+##### 1. 未先同步远程仓库最新状态而提交个人修改后的源码。
+
+方案1: 先拉取最新同步到本地再提交个人修改后的git内容。
+```bash
+# 1. 拉取远程分支同步到本地
+git pull --rebase origin main
+# 2. 再将个人修改后的git内容提交到远程分支
+git push origin main
+
+```
+
+方案2: 普通`git pull`
+该方案是基于本地修改的内容未与远程分支最新的内容状态起冲突（即远程有新的，本地就不能同时有新的）。
+```bash
+# 先同步到本地（假设是远程要修改的文件，本地未同时修改的情况）
+git pull origin main
+
+# 有冲突
+```

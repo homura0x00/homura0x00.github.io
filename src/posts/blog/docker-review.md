@@ -3,7 +3,7 @@ layout: ../layouts/MarkdownPostLayout.astro
 title: 'DevOps：docker'
 slug: 'devops-docker'
 pubDate: 2026-06-24
-description: 'Review docker command'
+description: 'Review Docker-Command'
 author: 'homura'
 tags: ["blogging", "DevOps", "Docker", "Command"]
 ---

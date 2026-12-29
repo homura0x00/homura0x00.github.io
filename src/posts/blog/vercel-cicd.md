@@ -6,7 +6,7 @@ author: "homura"
 tags: ["CICD", "Vercel"]
 status: "in-progress"
 updatedAt: 2026-12-20
-progress: 60
+progress: 10
 nextSteps:
   - 补完环境变量与预览部署配置
   - 加一张 Git → Vercel 的部署流程图

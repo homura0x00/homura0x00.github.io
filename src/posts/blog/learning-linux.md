@@ -5,14 +5,17 @@ slug: 'learning-linux'
 pubDate: 2026-08-27
 description: '运维视角下的Linux的学习笔记'
 author: 'homura'
-tags: ["blogging", "Linux", "Ops"]
+tags: ["blogging", "Linux", "DevOps"]
 status: "in-progress"
 updatedAt: 2026-12-22
 progress: 40
 nextSteps:
+  - 补全Linux的文件系统和进程管理
   - 补全常用命令和 Shell 语法示例
   - 加权限与进程管理两节
 ---
+
+## Linux文件系统 && 进程管理
 
 ## 常用命令
 

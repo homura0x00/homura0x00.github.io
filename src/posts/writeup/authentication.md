@@ -5,6 +5,11 @@ pubDate: 2026-02-20
 description: 'PortSwigger课程：权限验证绕过机制'
 author: 'homura'
 tags: ["ctf", "hacker", "Burp Suite"]
+status: "in-progress"
+updatedAt: 2026-12-29
+progress: 40
+nextSteps:
+  - 补全渗透流程
 ---
 
 #### 案例
