@@ -5,23 +5,21 @@ pubDate: 2022-03-01
 description: '使用Git对项目源码的管理'
 author: 'homura'
 tags: ["blogging", "Git", "Version-Control", "DevOps"]
-status: "in-progress"
-updatedAt: 2026-12-29
-progress: 60
-nextSteps:
-  - 补全常用命令和完善仓库分支管理流程
+status: "done"
+updatedAt: 2026-12-31
+progress: 100
 ---
 
 #### 常用命令
 
 ```bash
-# 添加當前目錄下所有文件（不包含.gitignore 文件里的排除目錄/文件）
-git add .
+# 添加当前目录下所有文件（不包含.gitignore 文件里的排除目录/文件）
+git add [指定文件/目录]
 
-# 入庫登記
+# 提交信息
 git commit -m "給這次文件改動的備注消息記錄"
 
-# 推送到遠程倉庫
+# 推送至远端仓库
 git push [远程仓库的名字] 【远程仓库的branch】
 
 # 拉取最新源码和数据
@@ -70,11 +68,15 @@ git push origin main
 
 ```
 
-方案2: 普通`git pull`
+方案2: 普通`git pull`（未尝试）
 该方案是基于本地修改的内容未与远程分支最新的内容状态起冲突（即远程有新的，本地就不能同时有新的）。
-```bash
-# 先同步到本地（假设是远程要修改的文件，本地未同时修改的情况）
-git pull origin main
 
-# 有冲突
+方案3: 强制推送（团队合作项目禁用）
+
+```bash
+git push --force 
+# or
+git push --force-with-lease
 ```
+
+> 该操作会将个人要改动的文件内容强制推送到远程仓库中（会覆盖队友已提交的代码）。

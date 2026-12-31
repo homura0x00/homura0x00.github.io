@@ -7,10 +7,10 @@ description: '以Python的方式渐入mojo'
 author: 'homura'
 tags: ["language", "mojo"]
 status: "in-progress"
-updatedAt: 2026-12-29
-progress: 50
+updatedAt: 2026-12-31
+progress: 10
 nextSteps:
-  - 写明mojo在python中的辅助定位
+  - 写明mojo与python的区别和语言定位
 ---
 
 ## 与Python的细微区别
