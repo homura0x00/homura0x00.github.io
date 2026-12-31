@@ -5,11 +5,9 @@ description: "记录在 macOS ARM64 环境下使用 Homebrew LLVM 23、CMake + N
 pubDate: 2026-12-21
 author: 'homura'
 tags: ["C++23", "macOS", "CMake", "LLVM", "开发环境"]
-status: "in-progress"
+status: "done"
 updatedAt: 2026-12-29
-progress: 90
-nextSteps:
-  - 补充细节
+progress: 100
 ---
 
 本文记录在 macOS (Apple Silicon) 下配置 **现代 C++23（支持 `import std;` 标准库模块）** 与 **Rust** 开发环境的完整流程，以及在配置 CMake 实验性模块支持时遇到的几个关键坑点与解决办法。

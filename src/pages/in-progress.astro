@@ -3,7 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import InProgress from '@/components/InProgress.astro';
 import { getCollection } from 'astro:content';
 
-const pageTitle = "未完稿";
+const pageTitle = "Drafts";
 
 const inProgress = (await getCollection('blog'))
 	.filter((post) => post.data.status === "in-progress")
@@ -17,8 +17,8 @@ const inProgress = (await getCollection('blog'))
 	<div class="pt-12">
 		<InProgress
 			posts={inProgress}
-			label="未完稿"
-			description="写到一半的稿子。下一次回来，从这里接着写。"
+			label="Drafts"
+			description="[待续稿件...]"
 		/>
 	</div>
 </BaseLayout>

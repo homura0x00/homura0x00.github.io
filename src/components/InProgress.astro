@@ -13,7 +13,7 @@ const {
   posts,
   total = posts.length,
   moreHref,
-  label = "当前进展",
+  label = "Draft status",
   description,
 } = Astro.props;
 const hiddenCount = Math.max(total - posts.length, 0);
@@ -37,12 +37,12 @@ function formatDate(date: Date) {
     <span class="text-xs text-muted-foreground" aria-hidden="true">—</span>
     <span class="text-xs text-muted-foreground">{label}</span>
     <span class="ml-auto text-xs text-muted-foreground">
-      {total} 篇待续
+      {total} in progress
     </span>
   </header>
 
   {description && (
-    <p class="max-w-2xl pt-5 text-sm leading-relaxed text-muted-foreground">
+    <p class="max-w-2xl pt-5 pb-2 text-sm leading-relaxed text-muted-foreground">
       {description}
     </p>
   )}
@@ -80,14 +80,14 @@ function formatDate(date: Date) {
                           datetime={date.toISOString()}
                           class="ml-auto shrink-0 font-mono text-[11px] text-muted-foreground/60"
                         >
-                          更新于 {formatDate(date)}
+                          Updated {formatDate(date)}
                         </time>
                       </div>
 
                       {nextSteps.length > 0 && (
                         <p class="mt-2 flex gap-2.5 text-sm leading-relaxed text-muted-foreground">
                           <span class="shrink-0 text-xs leading-6 text-accent">
-                            接着写
+                            TODO
                           </span>
                           <span>{nextSteps.join(" · ")}</span>
                         </p>
@@ -118,7 +118,7 @@ function formatDate(date: Date) {
                             </span>
                           )}
                           <span class="whitespace-nowrap text-muted-foreground transition-colors group-hover:text-foreground">
-                            继续
+                            Continue writing
                             <span
                               class="ml-0.5 inline-block transition-transform group-hover:translate-x-0.5"
                               aria-hidden="true"
@@ -142,7 +142,7 @@ function formatDate(date: Date) {
               href={moreHref}
               class="group text-xs text-muted-foreground transition-colors hover:text-foreground"
             >
-              还有 {hiddenCount} 篇待续
+              {hiddenCount} more in progress
               <span
                 class="ml-0.5 inline-block transition-transform group-hover:translate-x-0.5"
                 aria-hidden="true"
