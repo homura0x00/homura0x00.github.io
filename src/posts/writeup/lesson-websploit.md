@@ -21,6 +21,23 @@ nextSteps:
 ```bash
 # 启动 websploit
 websploit
+# wsf >
 
+# 查看所有可用的模块（学习的课程）
+show modules
+
+# 进入
+use <module-name>
+# 查看当前模块的所需配置的参数（如目标IP、url）
+show options
+# 设置当前模块的具体的参数值(e.g. wsf:Dir_Scanner > set TARGET http://192.168.1.10)
+set <key> <value>
+# 运行
+run
+# 退出当前模块
+back
+
+# 退出
+exit
 
 ```
