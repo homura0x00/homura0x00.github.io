@@ -14,7 +14,10 @@ nextSteps:
 
 #### 环境配置
 
-- 虚拟机：VirtualBox
-- OS：Kali Linux
+- 虚拟机：VirtualBox / VMware fusion
+- OS：Kali Linux / Parrot-Security OS
 
-
+日常操作命令
+```bash
+# 启动 websploit
+```

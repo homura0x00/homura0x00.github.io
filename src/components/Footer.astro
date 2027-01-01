@@ -3,18 +3,35 @@ import SwitchMode from "@/components/SwitchMode";
 import HelpLists from "./HelpLists";
 ---
 
-<footer class="mt-24 border-t border-border bg-muted/30 py-8">
-  <div class="px-6 sm:px-8">
-    <div class="relative max-w-7xl mx-auto lg:px-8">
+<footer class="mt-24 border-t border-border bg-muted/30">
+  <div class="mx-auto max-w-7xl px-6 py-10 md:px-10 md:py-14">
+    <div class="flex flex-col gap-10 md:flex-row md:items-start md:justify-between md:gap-16">
+      <a href="/" class="group inline-flex w-fit items-center gap-3" aria-label="homura 首页">
+        <img
+          src="/homura.jpeg"
+          alt=""
+          width="40"
+          height="40"
+          loading="lazy"
+          decoding="async"
+          class="size-10 rounded-full object-cover ring-1 ring-border transition-transform duration-300 group-hover:scale-105"
+        />
+        <span class="flex flex-col">
+          <span class="text-sm font-medium text-foreground">homura</span>
+          <span class="mt-0.5 text-xs italic text-muted-foreground/70">
+            A geek's digital garden
+          </span>
+        </span>
+      </a>
+
       <div class="relative">
-        <HelpLists client:load />
+        <HelpLists />
       </div>
-      <div class="mt-12 text-sm text-muted-foreground">
-        <p>&copy; Since 2023 homura</p>
-      </div>
-      <div class="mt-6 flex justify-center md:absolute md:bottom-0 md:right-0 md:mt-0 md:flex-row">
-        <SwitchMode client:load />
-      </div>
+    </div>
+
+    <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-border/70 pt-6">
+      <p class="text-xs text-muted-foreground">&copy; Since 2023 homura</p>
+      <SwitchMode client:load />
     </div>
   </div>
 </footer>
