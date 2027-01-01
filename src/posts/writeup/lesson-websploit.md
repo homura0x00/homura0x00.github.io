@@ -9,7 +9,7 @@ status: "in-progress"
 updatedAt: 2026-12-30
 progress: 20
 nextSteps:
-  - 补全虚拟机下的Kali linux环境安装
+  - 补全虚拟机下的Kali linux环境配置
 ---
 
 #### 环境配置
@@ -20,4 +20,7 @@ nextSteps:
 日常操作命令
 ```bash
 # 启动 websploit
+websploit
+
+
 ```
