@@ -1,19 +1,23 @@
 ---
 layout: ../layouts/MarkdownPostLayout.astro
-title: 'Linux学习笔记'
+title: 'Linux运维学习笔记'
 slug: 'learning-linux'
 pubDate: 2026-08-27
 description: '运维视角下的Linux的学习笔记'
 author: 'homura'
 tags: ["blogging", "Linux", "DevOps"]
 status: "in-progress"
-updatedAt: 2026-12-22
-progress: 40
+updatedAt: 2027-01-02
+progress: 20
 nextSteps:
   - 补全Linux的文件系统和进程管理
   - 补全常用命令和 Shell 语法示例
   - 加权限与进程管理两节
 ---
+
+#### Linux 版本
+
+- Rocky Linux v10.3
 
 ## Linux文件系统 && 进程管理
 
